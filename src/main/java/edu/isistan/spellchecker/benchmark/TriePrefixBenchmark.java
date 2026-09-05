@@ -22,15 +22,6 @@ import org.openjdk.jmh.infra.Blackhole;
 import edu.isistan.spellchecker.corrector.Dictionary;
 import edu.isistan.spellchecker.corrector.store.TrieWordStore;
 
-/**
- * Mide la consulta por prefijo del trie contra la alternativa que queda si el
- * diccionario se guarda en un HashSet: recorrer todas las palabras.
- * <p>
- * Es el unico benchmark donde el trie gana, y por eso es el que sostiene la
- * seccion de justificacion del informe. La comparacion no es entre dos
- * implementaciones de lo mismo, sino entre una operacion soportada por la
- * estructura y una emulada.
- */
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.NANOSECONDS)
@@ -43,7 +34,6 @@ public class TriePrefixBenchmark {
 
 	private static final int PROBE_MASK = PROBES - 1;
 
-	/** Largo del prefijo consultado. */
 	private static final int PREFIX_LENGTH = 4;
 
 	@Param({"dictionary.txt"})
@@ -61,10 +51,6 @@ public class TriePrefixBenchmark {
 		trie = new TrieWordStore();
 		Dictionary.make(DataFiles.resolve(dictionaryFile), trie);
 
-		// Se recorre el diccionario a saltos y se juntan los prefijos de las
-		// palabras suficientemente largas. Despues se cicla la lista hasta
-		// llenar PROBES, para no depender de cuantas palabras cortas cayeron
-		// en las posiciones muestreadas.
 		List<String> sampled = new ArrayList<String>();
 		int stride = Math.max(1, words.length / PROBES);
 		for (int i = 0; i < words.length; i += stride) {
@@ -85,28 +71,21 @@ public class TriePrefixBenchmark {
 			missingPrefixes[i] = prefix.substring(0, PREFIX_LENGTH - 1) + "qzx";
 		}
 
-		// Chequeo de cordura: si esto falla, el benchmark no mide lo que dice.
 		if (!trie.hasPrefix(existingPrefixes[0]) || trie.hasPrefix(missingPrefixes[0])) {
 			throw new IllegalStateException("Los prefijos de prueba no son validos");
 		}
 	}
 
-	/** El trie responde el prefijo en O(largo del prefijo). */
 	@Benchmark
 	public void triePrefixHit(Blackhole bh) {
 		bh.consume(trie.hasPrefix(existingPrefixes[cursor++ & PROBE_MASK]));
 	}
 
-	/** Un prefijo inexistente corta apenas falla una arista. */
 	@Benchmark
 	public void triePrefixMiss(Blackhole bh) {
 		bh.consume(trie.hasPrefix(missingPrefixes[cursor++ & PROBE_MASK]));
 	}
 
-	/**
-	 * Lo que hay que hacer con un HashSet para responder lo mismo: recorrer el
-	 * diccionario entero, O(n) por consulta.
-	 */
 	@Benchmark
 	public void linearScanPrefixHit(Blackhole bh) {
 		String prefix = existingPrefixes[cursor++ & PROBE_MASK];

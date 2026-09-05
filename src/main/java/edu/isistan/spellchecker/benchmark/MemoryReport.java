@@ -6,20 +6,8 @@ import edu.isistan.spellchecker.corrector.Dictionary;
 import edu.isistan.spellchecker.corrector.store.TrieWordStore;
 import edu.isistan.spellchecker.corrector.store.WordStore;
 
-/**
- * Reporte de memoria retenida por cada estructura, para la tabla del informe.
- * <p>
- * No es un benchmark de JMH: mide espacio, no tiempo. La medicion se hace
- * comparando la memoria usada antes y despues de cargar el diccionario, con
- * varios ciclos de recoleccion en el medio. Es una aproximacion, no una
- * medicion exacta: sirve para comparar ordenes de magnitud entre estructuras,
- * no para reportar bytes al detalle.
- * <p>
- * Correr con -Xmx1g y sin otras aplicaciones pesadas abiertas.
- */
 public final class MemoryReport {
 
-	/** Ciclos de GC antes de cada medicion. */
 	private static final int GC_CYCLES = 4;
 
 	private static final String DICTIONARY = "dictionary.txt";
@@ -47,7 +35,6 @@ public final class MemoryReport {
 			if (store instanceof TrieWordStore) {
 				System.out.println("  nodos del trie: " + ((TrieWordStore) store).countNodes());
 			}
-			// Se mantiene viva la referencia hasta despues de medir.
 			if (dict.getNumWords() < 0) {
 				throw new IllegalStateException("imposible");
 			}

@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: edu.isistan.spellchecker.corrector.impl.SwapCorrectorTest
--------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in edu.isistan.spellchecker.corrector.impl.SwapCorrectorTest

@@ -6,11 +6,6 @@ import edu.isistan.spellchecker.corrector.store.TreeSetWordStore;
 import edu.isistan.spellchecker.corrector.store.TrieWordStore;
 import edu.isistan.spellchecker.corrector.store.WordStore;
 
-/**
- * Las estructuras que se comparan en los benchmarks.
- * <p>
- * Existe como enum para poder usarla directamente en un {@code @Param} de JMH.
- */
 public enum StoreKind {
 
 	HASHSET {
@@ -37,8 +32,5 @@ public enum StoreKind {
 		}
 	};
 
-	/**
-	 * @return una instancia nueva y vacia de la estructura
-	 */
 	public abstract WordStore create();
 }

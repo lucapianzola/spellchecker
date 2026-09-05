@@ -3,22 +3,6 @@ package edu.isistan.spellchecker.corrector.store;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Arbol de prefijos (trie).
- * <p>
- * Cada nodo representa un prefijo y guarda a sus hijos en un arreglo denso de
- * 27 posiciones: 'a' a 'z' en el indice c - 'a', y el apostrofe en el 26. Ese
- * es el camino rapido y cubre el 100 por ciento de dictionary.txt.
- * <p>
- * Un arreglo de 26 seria incorrecto: TokenScanner.isWordCharacter acepta
- * cualquier Character.isLetter, o sea tambien letras acentuadas, griegas o
- * cirilicas. Para esos casos cada nodo tiene un mapa de overflow que se
- * instancia solo si aparece un caracter fuera del rango rapido.
- * <p>
- * Tanto el arreglo como el mapa se crean de forma perezosa. Sin eso, las
- * decenas de miles de hojas del trie reservarian un arreglo de 27 punteros
- * cada una para no usarlo nunca.
- */
 public class TrieWordStore implements WordStore {
 
 	private static final int FAST_ALPHABET = 27;
@@ -51,21 +35,10 @@ public class TrieWordStore implements WordStore {
 		return "Trie";
 	}
 
-	/**
-	 * Consulta por prefijo. Es la operacion que justifica al trie: ninguna de
-	 * las implementaciones basadas en Set puede responderla mejor que
-	 * recorriendo el diccionario entero.
-	 *
-	 * @param prefix prefijo normalizado
-	 * @return true si alguna palabra del diccionario empieza con ese prefijo
-	 */
 	public boolean hasPrefix(String prefix) {
 		return find(prefix) != null;
 	}
 
-	/**
-	 * @return la cantidad de nodos del trie, para el analisis de memoria
-	 */
 	public int countNodes() {
 		return root.countNodes();
 	}
@@ -97,10 +70,6 @@ public class TrieWordStore implements WordStore {
 		private Map<Character, TrieNode> overflow;
 		private boolean terminal;
 
-		/**
-		 * @param create si es true crea el hijo cuando no existe
-		 * @return el hijo correspondiente, o null si no existe y create es false
-		 */
 		TrieNode childFor(char c, boolean create) {
 			int index = fastIndex(c);
 			if (index >= 0) {

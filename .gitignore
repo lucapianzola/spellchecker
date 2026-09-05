@@ -1,0 +1,7 @@
+target/
+.idea/
+.settings/
+
+# Salidas generadas por SpellCheckerTest
+foxout.txt
+Gettysburg-out.txt

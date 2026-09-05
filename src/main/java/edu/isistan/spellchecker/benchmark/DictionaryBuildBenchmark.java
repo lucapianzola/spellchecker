@@ -19,17 +19,6 @@ import org.openjdk.jmh.infra.Blackhole;
 
 import edu.isistan.spellchecker.corrector.store.WordStore;
 
-/**
- * Mide el costo de construir el diccionario con cada estructura.
- * <p>
- * Las palabras se leen del disco una sola vez en el setup y quedan en un
- * arreglo. El metodo medido solo puebla la estructura, para que el numero sea
- * el costo de la estructura y no el del I/O ni el del tokenizador.
- * <p>
- * Se llama a size() al final para forzar la compactacion perezosa del
- * ArrayList ordenado: sin eso el benchmark le atribuiria un costo de carga
- * artificialmente bajo, porque el ordenamiento quedaria pendiente.
- */
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)

@@ -13,32 +13,7 @@ import edu.isistan.spellchecker.corrector.impl.FileCorrector;
 import edu.isistan.spellchecker.corrector.impl.Levenshtein;
 import edu.isistan.spellchecker.corrector.impl.SwapCorrector;
 
-/**
- * 
- * Main para el programa del spellcheker.  
- * <p>
- * Puede ser usado desde linea de comando:
- * <p>
- * <code>java SpellCheckerRunner &ltin&gt &ltout&gt &ltdictionary&gt &ltcorrector&gt</code>
- * <p>
- * <ul>
- * <li> &ltin&gt - archivo de entrada
- * <li> &ltout&gt - archivo de salida
- * <li> &ltdictionary&gt - diccionario.
- * <li> &ltcorrector&gt -  SWAP (para SwapCorrector), 
- * LEV (para Levenshtein), o nombre de archivo (para FileCorrector)
- * </ul>
- * 
- */
 public class SpellCheckerRunner {
-	/**
-	 * Crea el corrector adecuado dada la entrada de la linea de comando.
-	 * 
-	 * @param type
-	 * @param dict
-	 * @throws IOException
-	 * @throws FileCorrector.FormatException
-	 */
 	private static Corrector makeCorrector(String type, Dictionary dict)
 			throws IOException, FileCorrector.FormatException {
 		if (type.equals("SWAP")) {
