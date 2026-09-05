@@ -1,0 +1,127 @@
+Spellchecker: Proyecto Final del Taller de programacion Java
+
+En este proyecto deberdn implementar un corrector ortografico sencillo, el cual estara basado en un
+diccionario de palabras validas.
+
+Correctores ortograficos
+Implemente los distintos correctores ortograficos de acuerdo a las especificaciones del archivo.
+
+Objetivo
+El objetivo final es que todos los test pasen sin ser modificados.
+Implementar los tests requeridos.
+
+Entrega
+La entrega consistira en:
+e El proyecto completo, con todas las implementaciones requeridas y funcionando
+correctamente.
+e Breve informe detallando decisiones de implementacién tomadas y comparando la
+eficiencia de las estructuras de datos utilizadas. No es necesario que el informe cuente con
+introduccién ni conclusiones.
+
+No hay fecha limite para la entrega del trabajo. Una vez que decidan en qué mesa de final quieren
+presentar el trabajo, pedimos que lo entreguen al menos 15 dias antes de la misma para dar tiempo
+a las correcciones y a alguna potencial reentrega.
+
+Introduccién
+
+El proyecto base provee un esqueleto sobre el cual se desarrollara la solucién. Para esto se deben
+modificar los siguientes archivos:
+1. TokenScanner. Debe parsear un archivo de texto separandolo en tokens clasificados en
+palabra o no palabra.
+2. Dictionary. Debe parsear un archivo de texto con palabras validas, es decir, sin errores de
+ortografia.
+3. FileCorrector, SwapCorrector and Levenshtein. Dada una palabra mal escrita, debe
+retornar una lista de sugerencias.
+4. Spellchecker. Debe vincular el TokenScanner, Dictionary y algdn Corrector para
+realizar toda la operacién.
+
+IMPORTANTE: Detalles del comportamiento esperado de cada clase se encuentran dentro de la clase.
+
+Para cada clase, ademas se provee un caso de test para verificar su correcto funcionamiento.
+
+Tokenizer
+
+Implemente el tokenizador que separe todas las secuencias de letras.
+
+Por ejemplo, dado el string: “They aren't brown, are they?” se debe generar la siguiente
+cadena de tokens: "They","","aren't","","brown",",","are","", "they", "2".
+
+Importante: No ignorar los espacios en blanco ni los saltos de linea. Considere que distintos sistemas
+operativos utilizan distintos saltos de linea. Por ejemplo: “\n” y “\r\n” son posibles saltos de linea.
+
+Otro ejemplo:
+It's time
+2 e-mail!
+Debe generar: "Tt t s", a“ " "time", "\n2 " "e", mm "mail", un
+
+Importante: el tokenizador no es perfecto, por ejemplo, separa e-mail en 2 tokens. Esto es correcto.
+
+Test a agregar en MyTests:
+
+Agregue los test necesarios para los siguientes casos:
+e La entrada es vacia.
+
+e La entrada tiene una solo token palabra.
+
+e La entrada tiene un solo token no-palabra.
+
+e La entrada tiene los dos tipos de tokens, y termina en un token palabra.
+
+e La entrada tiene los dos tipos de tokens, y termina en un token no palabra.
+Diccionario
+
+Implemente el diccionario. Considere que estructura de datos utilizaré para almacenar el diccionario
+y para buscar. Por ejemplo: ArrayList, HashSet, HashMap, TreeSet. Considere sus implicancias.
+
+De forma adicional, implemente el diccionario como un arbol de prefijos
+
+(https://en.wikipedia.org/wiki/Trie). Compare ambas implementaciones.
+
+Test a agregar en MyTests:
+Agregue los test necesarios para los siguientes casos:
+e Chequear por una palabra que esta en el diccionario.
+
+e Chequear por una palabra que NO esta en el diccionario.
+
+e Preguntar por el numero de palabras en el diccionario.
+
+e  Verificar que el String vacio “” no sea una palabra.
+
+e Chequear que la misma palabra con distintas capitalizaciones esté en el diccionario.
+Correctores
+
+Implemente los tres correctores de acuerdo a las especificaciones.
+
+e FileCorrector. Tiene un diccionario de palabras mal escritas y sus potenciales
+correcciones. Si la palabra mal escrita no esta en el diccionario de correcciones, no se retorna
+ninguna sugerencia.
+
+e SwapCorrector. Dado un diccionario, se retornan como correcciones todas las palabras que
+solo tienen dos letras consecutivas en distinto orden. Por ejemplo, para la palabra mal escrita
+“haet”, las posibles correcciones serian “hate”, “heat”
+
+e Levenshtein. Dada una palabra mal escrita, sugiere palabras que estan a edit distance de
+uno.
+
+Tips
+e Considere técnicas como Local-Sensitive Hashing para reducir el espacio de busqueda
+(SwapCorrector, Levenshtein). Ver: https://en.wikipedia.org/wiki/Locality-sensitive hashing
+e Levenshtein: https://en.wikipedia.org/wiki/Levenshtein distance
+
+Test a agregar en MyTests:
+Agregue los test necesarios para los siguientes casos para el FileCorrector:
+e Probar un archivo con espacios extras en alrededor de las lineas o alrededor de las comas.
+(Se debe crear un nuevo archivo de diccionario)
+Pedir correcciones para una palabra sin correcciones.
+
+e  Pedir correcciones para una palabra con multiples correcciones.
+Probar correcciones para palabras con distintas capitalizaciones, e.g., PaLaBar, palABAR,
+palabra, o PALABAR.
+
+Agregue los test necesarios para los siguientes casos para el SwapCorrector:
+e  Proveer un diccionario null.
+e  Pedir correcciones para una palabra que esta en el diccionario.
+e  Pedir correcciones para una palabra con distintas capitalizaciones.
+
+Implemente el SpellChecker
+Implemente el Spel 1Checker y pruébelo corriendo el Spel 1CheckerRunner desde el IDE.

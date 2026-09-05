@@ -1,0 +1,7 @@
+edu\isistan\spellchecker\MyTests.class
+edu\isistan\spellchecker\corrector\impl\SwapCorrectorTest.class
+edu\isistan\spellchecker\tokenizer\TokenScannerTest.class
+edu\isistan\spellchecker\corrector\DictionaryTest.class
+edu\isistan\spellchecker\corrector\impl\SpellCheckerTest.class
+edu\isistan\spellchecker\corrector\impl\FileCorrectorTest.class
+edu\isistan\spellchecker\corrector\impl\LevenshteinTest.class

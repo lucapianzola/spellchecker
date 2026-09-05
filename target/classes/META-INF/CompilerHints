@@ -1,0 +1,17 @@
+dontinline,*.*_all_jmhStub
+dontinline,*.*_avgt_jmhStub
+dontinline,*.*_sample_jmhStub
+dontinline,*.*_ss_jmhStub
+dontinline,*.*_thrpt_jmhStub
+inline,edu/isistan/spellchecker/benchmark/CorrectorBenchmark.levenshteinCorrections
+inline,edu/isistan/spellchecker/benchmark/CorrectorBenchmark.setUp
+inline,edu/isistan/spellchecker/benchmark/CorrectorBenchmark.swapCorrections
+inline,edu/isistan/spellchecker/benchmark/DictionaryBuildBenchmark.build
+inline,edu/isistan/spellchecker/benchmark/DictionaryBuildBenchmark.setUp
+inline,edu/isistan/spellchecker/benchmark/DictionaryLookupBenchmark.lookupHit
+inline,edu/isistan/spellchecker/benchmark/DictionaryLookupBenchmark.lookupMiss
+inline,edu/isistan/spellchecker/benchmark/DictionaryLookupBenchmark.setUp
+inline,edu/isistan/spellchecker/benchmark/TriePrefixBenchmark.linearScanPrefixHit
+inline,edu/isistan/spellchecker/benchmark/TriePrefixBenchmark.setUp
+inline,edu/isistan/spellchecker/benchmark/TriePrefixBenchmark.triePrefixHit
+inline,edu/isistan/spellchecker/benchmark/TriePrefixBenchmark.triePrefixMiss
